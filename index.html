@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Platform (Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- <link rel="stylesheet" href="style.css"> -->
+ <style>:root{--navy:#0f1b33;--accent:#2f64d6;--on:#fff;--bg:#f3f5f9;--card:#fff;--text:#17213a;--muted:#5f6b82;--line:#dfe4ee;--ok:#137a4b;--bad:#b83232}
+*{box-sizing:border-box;margin:0}
+body{font-family:Lexend,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+#side{position:fixed;inset:0 auto 0 0;width:232px;background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px;z-index:3;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}
+.logo{flex:none;width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:700;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+nav{display:grid;gap:3px;flex:1;align-content:start}
+nav a{color:#c3cce0;text-decoration:none;padding:10px 12px;border-radius:8px;transition:.2s}
+nav a:hover{background:#ffffff12}
+nav a.on{background:var(--accent);color:var(--on)}
+.demo{font-size:.7rem;font-weight:700;border:1px solid currentColor;border-radius:20px;padding:3px 10px;align-self:flex-start}
+.page{margin-left:232px}
+header{display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+header .demo{align-self:center;color:var(--muted)}
+.profile{color:inherit;text-decoration:none;font-weight:500}
+#burger,#shade{display:none}
+main{max-width:1040px;margin:auto;padding:28px}
+.enter{animation:enter .3s ease}
+h1{font-size:1.65rem}h2{font-size:1.1rem;margin:28px 0 12px}h3{font-size:1rem}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card.lift{transition:.2s}.card.lift:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0f1b3317}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px}.hero p{color:#c3cce0}
+.big{font-size:2rem;font-weight:700;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.between{display:flex;justify-content:space-between;gap:10px}
+button,.btn{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 15px;border-radius:9px;text-decoration:none;transition:.2s}
+button:hover:not(:disabled),.btn:hover{transform:translateY(-1px);filter:brightness(.96)}
+button:disabled{cursor:default;opacity:.55}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:7px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .7s ease}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:13px}
+.opt:disabled{opacity:1}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.opt.ok{background:#e4f5ec;border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:#fbe9e9;border-color:var(--bad);color:var(--bad);animation:shake .3s}
+.dots button{width:38px;padding:6px 0}.dots .done{background:#dfe8fb;color:#17213a}.dots .cur{border:2px solid var(--accent)}
+.note{border-left:4px solid var(--accent);padding:10px 14px;margin-top:14px;background:var(--bg)}
+.flip{display:block;width:100%;height:270px;perspective:1000px;border:0;background:none;padding:0;margin-top:16px}
+.flip:hover{filter:none!important}
+.inner{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.turned .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;padding:24px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.3rem;background:var(--card);border:2px solid var(--line)}
+.back{transform:rotateY(180deg);background:var(--navy);color:#fff}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:12px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:.75rem}
+.chart i{background:var(--accent);border-radius:6px 6px 0 0;animation:grow .6s ease;transform-origin:bottom}
+.ring{width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(var(--ok) var(--p),var(--line) 0);animation:pop .6s ease}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.8rem;font-weight:700}
+.center{text-align:center}.center .row{justify-content:center}
+.spin{width:44px;height:44px;margin:80px auto;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+label{display:block;margin-top:14px;font-weight:500}
+input:not([type=checkbox]):not([type=color]){display:block;width:100%;max-width:360px;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:11px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:.3s;z-index:5}
+#toast.show{opacity:1}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){
+#side{transform:translateX(-100%);visibility:hidden;transition:.25s}
+body.open #side{transform:none;visibility:visible}
+body.open #shade{display:block;position:fixed;inset:0;background:#0008;z-index:2}
+.page{margin:0}#burger{display:block;margin-right:auto}
+header,main{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.spin{animation:spin 1s linear infinite!important}}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span id="logo" class="logo"></span><strong id="inst"></strong></div>
+  <nav id="nav"></nav>
+  <span class="demo">DEMO VERSION</span>
+</aside>
+<div id="shade" data-a="menu"></div>
+<div class="page">
+  <header>
+    <button id="burger" data-a="menu" aria-label="Open menu">☰</button>
+    <span class="demo">DEMO VERSION</span>
+    <a href="#settings" class="profile" id="profile"></a>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="toast" role="status"></div>
+<!-- <script src="app.js"></script> -->
+ <script>
+    'use strict';
+// SAMPLE DATA. Question format: question|CORRECT|wrong|wrong|wrong|explanation
+const SUBJECTS = {
+ math:{name:'Mathematics',chapters:{
+  Algebra:['Solve 2x + 6 = 14.|x = 4|x = 10|x = 8|x = 3|Subtract 6, then divide by 2.','Simplify 3a + 5a − 2a.|6a|10a|8a|6a³|Add and subtract the coefficients: 3 + 5 − 2 = 6.','If y = 3, what is y² + 1?|10|7|9|16|3² is 9, and 9 + 1 is 10.'],
+  Geometry:['Angles in a triangle add up to?|180°|90°|270°|360°|This is true for every flat triangle.','Area of a 5 × 8 rectangle?|40|13|26|45|Area is length times width.','How many sides has a hexagon?|6|5|7|8|“Hex” means six.']},
+  cards:['Area of a circle|πr²','Pythagorean theorem|a² + b² = c²','Prime number|A number above 1 divisible only by 1 and itself','Perimeter of a square|4 × side']},
+ sci:{name:'Science',chapters:{
+  Biology:['Which organelle releases energy in cells?|Mitochondrion|Nucleus|Ribosome|Vacuole|Respiration mainly happens in mitochondria.','Which gas do plants absorb in photosynthesis?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen|Carbon dioxide and water are used to make glucose.','Which blood cells fight infection?|White blood cells|Red blood cells|Platelets|Plasma cells only|White cells are the body’s defence.'],
+  Physics:['SI unit of force?|Newton|Joule|Watt|Pascal|1 N accelerates 1 kg at 1 m/s².','Speed equals?|Distance ÷ time|Time ÷ distance|Mass × time|Distance × time|Speed is distance covered per unit of time.','Which cannot travel through a vacuum?|Sound|Light|Radio waves|X-rays|Sound needs a medium to vibrate.']},
+  cards:['Chemical formula of water|H₂O','Photosynthesis|Plants making food using light','Gravity|The attraction between masses','Evaporation|A liquid changing to gas at its surface']},
+ eng:{name:'English',chapters:{
+  Grammar:['Choose the correct sentence.|She goes to school.|She go to school.|She going to school.|She gone to school.|A singular subject takes “goes”.','Which word is an adverb?|Quickly|Quick|Quickness|Quicken|It describes how an action happens.','Past tense of “write”?|Wrote|Writed|Written|Writing|“Written” is the past participle.'],
+  Vocabulary:['A synonym of “happy”?|Joyful|Angry|Tired|Silent|Both words mean feeling pleased.','The opposite of “ancient”?|Modern|Old|Historic|Antique|Modern means of the present time.','“Benevolent” means?|Kind|Cruel|Lazy|Noisy|It describes someone who wishes others well.']},
+  cards:['Noun|A person, place, thing or idea','Verb|A word for an action or state','Metaphor|Saying one thing is another to compare them','Antonym|A word with the opposite meaning']},
+ cs:{name:'Computer Science',chapters:{
+  'Computer Basics':['What does CPU stand for?|Central Processing Unit|Computer Personal Unit|Central Program Utility|Control Print Unit|The CPU carries out instructions.','Which is volatile memory?|RAM|SSD|ROM|DVD|RAM loses its contents without power.','Which is an input device?|Keyboard|Monitor|Printer|Speaker|It sends data into the computer.'],
+  'Web Basics':['What does HTML describe?|Page structure|Database tables|Network cables|Screen hardware|HTML marks up content.','Which language styles web pages?|CSS|SQL|HTTP|XML|CSS controls layout and colour.','What does URL identify?|A resource’s address|A computer virus|A file’s size|A user’s password|It tells the browser where to look.']},
+  cards:['Algorithm|Step-by-step instructions to solve a problem','Byte|8 bits','Browser|Software that displays web pages','Bug|An error in a program']}
+};
+const KEY='bfa-demo-v1', DAY=864e5;
+const PAGES={dashboard:'Dashboard',subjects:'Subjects',quizzes:'Quizzes',flashcards:'Flashcards',tests:'Practice Tests',progress:'My Progress',settings:'Settings'};
+const seed=()=>({inst:'Bright Future Academy',logo:'',color:'#2f64d6',student:'Sara Ahmed',grade:'Grade 9',on:Object.keys(SUBJECTS),reviewed:[],known:[],
+ history:[['Quiz','math',0,2,3,4],['Quiz','sci',0,3,3,2],['Test','eng',0,2,3,1]].map(([t,s,ch,c,n,a])=>({t,s,ch,c,n,by:{[ch]:[c,n]},d:Date.now()-a*DAY}))});
+let S=seed();
+try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const $=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(c,n)=>n?Math.round(c/n*100):0;
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.id);toast.id=setTimeout(()=>t.className='',2500)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save. Browser storage is blocked or full.')}}
+let route='dashboard', pick=S.on[0], quiz=null, test=null, deck=null, timer;
+
+// STATISTICS
+const hist=()=>S.history.filter(h=>S.on.includes(h.s));
+const average=a=>a.length?Math.round(a.reduce((t,h)=>t+pct(h.c,h.n),0)/a.length):0;
+const chapters=s=>Object.keys(SUBJECTS[s].chapters);
+const done=(s,i)=>S.history.some(h=>h.s===s&&h.by[i]&&pct(...h.by[i])>=60);
+const doneCount=s=>chapters(s).filter((_,i)=>done(s,i)).length;
+
+// SHARED PIECES
+const btn=(label,a,v='',cls='')=>`<button class="${cls}" data-a="${a}" data-v="${v}">${label}</button>`;
+const bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i data-w="${p}"></i></div>`;
+const stat=(v,l)=>`<div class="card"><span class="big">${v}</span>${l}</div>`;
+const chips=()=>`<div class="row">${S.on.map(s=>btn(SUBJECTS[s].name,'pick',s,s===pick?'primary':'')).join('')}</div>`;
+const stats=()=>{const h=hist();return `<div class="grid">${stat(h.filter(x=>x.t==='Quiz').length,'Quizzes attempted')}${stat(h.filter(x=>x.t==='Test').length,'Tests attempted')}${stat(average(h)+'%','Average score')}${stat(S.on.reduce((t,s)=>t+doneCount(s),0)+' / '+S.on.reduce((t,s)=>t+chapters(s).length,0),'Chapters completed')}</div>`};
+const recent=()=>{const h=hist().slice(-5).reverse();return `<div class="card">${h.map(x=>`<div class="between"><span>${x.t}: ${SUBJECTS[x.s].name}${x.ch<0?' (all chapters)':', '+chapters(x.s)[x.ch]}<br><small>${new Date(x.d).toLocaleDateString()}</small></span><strong>${x.c}/${x.n}</strong></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:9px 0">')||'<p>No activity yet. Take a quiz to see it here.</p>'}</div>`};
+const subjectCards=full=>`<div class="grid">${S.on.map(s=>{const t=chapters(s).length,d=doneCount(s);return `<div class="card lift"><h3>${SUBJECTS[s].name}</h3><p>${d} of ${t} chapters completed</p>${bar(pct(d,t))}<div class="row">${btn('Quiz','go','quizzes:'+s,'primary')}${full?btn('Flashcards','go','flashcards:'+s)+btn('Test','go','tests:'+s):''}</div></div>`}).join('')}</div>`;
+
+// QUIZ AND TEST ENGINE
+function start(mode,ch){
+ const list=chapters(pick).flatMap((name,i)=>ch<0||ch===i?SUBJECTS[pick].chapters[name].map(raw=>{const [q,right,a,b,c,why]=raw.split('|');return{q,right,why,ch:i,opts:shuffle([right,a,b,c])}}):[]);
+ const x={mode,s:pick,ch,list,i:0,ans:[],ready:mode==='Quiz',over:false};
+ mode==='Quiz'?quiz=x:test=x;
+ if(mode==='Quiz'){x.loading=true;setTimeout(()=>{x.loading=false;render()},400)}
+}
+function finish(x){
+ const by={};let c=0;
+ x.list.forEach((q,i)=>{const b=by[q.ch]||=[0,0];b[1]++;if(x.ans[i]===q.right){b[0]++;c++}});
+ x.over=true;x.c=c;if(x.mode==='Test')clearInterval(timer);
+ S.history.push({t:x.mode,s:x.s,ch:x.ch,c,n:x.list.length,by,d:Date.now()});save();
+}
+const clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+function tick(){
+ test.left=Math.max(0,Math.ceil((test.end-Date.now())/1000));
+ const el=$('#clock');if(el)el.textContent=clock(test.left);
+ if(!test.left){finish(test);toast('Time is up. Your test was submitted.');if(route==='tests')render()}
+}
+function session(x){
+ if(x.loading)return '<div class="spin" aria-label="Loading"></div>';
+ const n=x.list.length;
+ if(x.over){const p=pct(x.c,n);return `<div class="card center"><h1>${p>=80?'🎉 Excellent work':p>=60?'Well done':'Keep practising'}</h1><div class="ring" style="--p:${p}%"><span>${p}%</span></div><p>${x.c} correct, ${x.ans.filter(Boolean).length-x.c} incorrect, ${n-x.ans.filter(Boolean).length} unanswered</p><div class="row">${btn('Restart','restart',x.mode,'primary')}${btn('Choose another','quit',x.mode)}<a class="btn" href="#progress">View progress</a></div></div><h2>Answer review</h2>${x.list.map((q,i)=>`<div class="card" style="margin-top:10px"><h3>${i+1}. ${q.q}</h3><p>Your answer: ${x.ans[i]||'Not answered'} ${x.ans[i]===q.right?'✅':'❌'}<br>Correct answer: ${q.right}<br>${q.why}</p></div>`).join('')}`}
+ const q=x.list[x.i],a=x.ans[x.i],fb=x.mode==='Quiz'&&a,left=n-x.ans.filter(Boolean).length;
+ return `<div class="card"><div class="between"><strong>Question ${x.i+1} of ${n}</strong>${x.mode==='Test'?`<strong>⏱ <span id="clock">${clock(x.left)}</span></strong>`:''}</div>${bar(pct(n-left,n))}<h2>${q.q}</h2>${q.opts.map((o,i)=>`<button class="opt ${fb?(o===q.right?'ok':o===a?'bad':''):o===a?'sel':''}" data-a="answer" data-v="${x.mode}:${i}" ${fb?'disabled':''}>${'ABCD'[i]}. ${o}${fb&&o===q.right?' ✓':fb&&o===a?' ✗':''}</button>`).join('')}${fb?`<div class="note" role="status"><strong>${a===q.right?'Correct!':'Not quite.'}</strong> ${q.why}</div>`:''}<div class="row dots">${x.list.map((_,i)=>btn(i+1,'jump',x.mode+':'+i,(x.ans[i]?'done ':'')+(i===x.i?'cur':''))).join('')}</div><div class="between row">${btn('Previous','jump',x.mode+':'+Math.max(0,x.i-1))}${btn('Quit','quit',x.mode)}${x.i<n-1?btn('Next','jump',x.mode+':'+(x.i+1),'primary'):btn(x.confirm&&left?`Submit with ${left} unanswered?`:'Finish','finish',x.mode,'primary')}</div></div>`;
+}
+
+// PAGES
+const VIEWS={
+ dashboard:()=>`<div class="hero"><h1>Welcome back, ${esc(S.student)}</h1><p>${esc(S.grade)} at ${esc(S.inst)}. Pick up where you left off.</p><div class="row">${btn('Start a quiz','go','quizzes')}${btn('Review flashcards','go','flashcards')}${btn('Take a test','go','tests')}</div></div>${stats()}<h2>Your subjects</h2>${subjectCards()}<h2>Recent activity</h2>${recent()}`,
+ subjects:()=>`<h1>Subjects</h1><p>Choose how you want to study.</p>${subjectCards(true)}`,
+ quizzes:()=>quiz?`<h1>${SUBJECTS[quiz.s].name} quiz</h1><br>${session(quiz)}`:`<h1>Quizzes</h1><p>Get feedback after every answer.</p>${chips()}<div class="grid">${chapters(pick).map((c,i)=>`<div class="card lift"><h3>${c}</h3><p>3 questions ${done(pick,i)?'· Completed ✓':''}</p><div class="row">${btn('Start quiz','quiz',i,'primary')}</div></div>`).join('')}</div>`,
+ tests:()=>{
+  if(!test)return `<h1>Practice tests</h1><p>Timed, with results at the end.</p>${chips()}<div class="grid">${[...chapters(pick),'Full subject test'].map((c,i,a)=>{const ch=i===a.length-1?-1:i,n=ch<0?(a.length-1)*3:3;return `<div class="card lift"><h3>${c}</h3><p>${n} questions, ${clock(n*45)} minutes</p><div class="row">${btn('View instructions','test',ch,'primary')}</div></div>`}).join('')}</div>`;
+  if(!test.ready)return `<div class="card"><h1>Test instructions</h1><p>${SUBJECTS[test.s].name}: ${test.list.length} questions in ${clock(test.list.length*45)} minutes.</p><ul style="margin:14px 20px"><li>You can move between questions and change answers.</li><li>Correct answers appear after you submit.</li><li>The timer keeps running if you open another page. Closing or reloading cancels the test.</li><li>The test submits itself when time runs out.</li></ul><div class="row">${btn('Start test','begin','','primary')}${btn('Back','quit','Test')}</div></div>`;
+  return `<h1>${SUBJECTS[test.s].name} test</h1><br>${session(test)}`},
+ flashcards:()=>{
+  if(!deck||deck.s!==pick)deck={s:pick,order:SUBJECTS[pick].cards.map((_,i)=>i),i:0};
+  const id=deck.order[deck.i],[f,b]=SUBJECTS[pick].cards[id].split('|'),n=deck.order.length,key=pick+':'+id,count=k=>S[k].filter(x=>x.startsWith(pick+':')).length;
+  return `<h1>Flashcards</h1><p>Select the card to flip it.</p>${chips()}<button class="flip" data-a="flip" data-v="${key}" aria-label="Flip card"><span class="inner"><span class="face">${f}</span><span class="face back" aria-hidden="true">${b}</span></span></button><div class="between row">${btn('Previous','card',-1)}<span>Card ${deck.i+1} of ${n}</span>${btn('Next','card',1)}</div><div class="row">${btn('Shuffle','shuffle')}${btn(S.known.includes(key)?'Understood ✓ (undo)':'Mark as understood','known',key,'primary')}</div><p style="margin-top:14px">Reviewed <span id="rev">${count('reviewed')}</span> of ${n}. Understood ${count('known')} of ${n}.</p>${bar(pct(count('known'),n))}`},
+ progress:()=>{
+  const h=hist(),days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*DAY);return{l:d.toLocaleDateString('en',{weekday:'short'}),n:h.filter(x=>new Date(x.d).toDateString()===d.toDateString()).reduce((t,x)=>t+x.n,0)}}),max=Math.max(1,...days.map(d=>d.n));
+  return `<h1>My progress</h1>${stats()}<h2>Questions attempted, last 7 days</h2><div class="card chart">${days.map(d=>`<div>${d.n}<i style="height:${d.n/max*70}%"></i>${d.l}</div>`).join('')}</div><h2>Subject performance</h2><div class="card">${S.on.map(s=>{const a=h.filter(x=>x.s===s);return `<div class="between"><span>${SUBJECTS[s].name}</span><strong>${a.length?average(a)+'%':'Not attempted'}</strong></div>${bar(average(a))}`}).join('')}</div><h2>Completed chapters</h2><p>${S.on.flatMap(s=>chapters(s).filter((_,i)=>done(s,i)).map(c=>`${SUBJECTS[s].name}: ${c}`)).join(', ')||'None yet. Score 60% or more to complete a chapter.'}</p><h2>Recent activity</h2>${recent()}`},
+ settings:()=>`<h1>Settings</h1><p>Changes are saved on this device only.</p><div class="card" style="margin-top:16px"><label>Institute name<input id="s-inst" maxlength="60" value="${esc(S.inst)}"></label><label>Student name<input id="s-student" maxlength="40" value="${esc(S.student)}"></label><label>Class or grade<input id="s-grade" maxlength="30" value="${esc(S.grade)}"></label><label>Logo (image file)<input id="s-logo" type="file" accept="image/*"></label><label>Theme colour <input id="s-color" type="color" value="${S.color}"></label><label>Available subjects</label>${Object.entries(SUBJECTS).map(([k,v])=>`<label><input type="checkbox" name="sub" value="${k}" ${S.on.includes(k)?'checked':''}> ${v.name}</label>`).join('')}<div class="row">${btn('Save changes','save','','primary')}${btn('Remove logo','nologo')}${btn('Reset demo data','reset')}</div></div>`
+};
+
+function chrome(){
+ const r=parseInt(S.color.slice(1),16),light=(r>>16)*.299+(r>>8&255)*.587+(r&255)*.114>150;
+ document.documentElement.style.setProperty('--accent',S.color);
+ document.documentElement.style.setProperty('--on',light?'#0f1b33':'#fff');
+ $('#inst').textContent=S.inst;document.title=S.inst+' (Demo)';
+ $('#logo').innerHTML=S.logo?`<img src="${esc(S.logo)}" alt="Institute logo">`:esc(S.inst.split(/\s+/).map(w=>w[0]).join('').slice(0,3));
+ $('#profile').textContent=`👤 ${S.student}, ${S.grade}`;
+ $('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" ${k===route?'class="on" aria-current="page"':''}>${v}</a>`).join('');
+}
+function render(){
+ chrome();$('#main').innerHTML=VIEWS[route]();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+}
+function navigate(){
+ const h=location.hash.slice(1);route=PAGES[h]?h:'dashboard';
+ document.body.classList.remove('open');render();scrollTo(0,0);
+ const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');
+}
+
+// ACTIONS
+const get=m=>m==='Quiz'?quiz:test;
+const ACTIONS={
+ menu:()=>{document.body.classList.toggle('open');return false},
+ go:v=>{const [p,s]=v.split(':');if(s){pick=s;if(p==='quizzes')quiz=null;if(p==='tests'&&test?.over)test=null}if(route===p)return;location.hash=p;return false},
+ pick:v=>{pick=v},
+ quiz:v=>start('Quiz',+v),
+ test:v=>start('Test',+v),
+ begin:()=>{test.ready=true;test.left=test.list.length*45;test.end=Date.now()+test.left*1000;timer=setInterval(tick,500)},
+ answer:v=>{const [m,i]=v.split(':'),x=get(m);x.ans[x.i]=x.list[x.i].opts[i];x.confirm=false},
+ jump:v=>{const [m,i]=v.split(':');get(m).i=+i},
+ finish:m=>{const x=get(m),left=x.list.length-x.ans.filter(Boolean).length;
+  if(left&&m==='Quiz'){x.i=x.list.findIndex((_,i)=>!x.ans[i]);toast('Answer every question to finish.')}
+  else if(left&&!x.confirm)x.confirm=true;
+  else{finish(x);scrollTo(0,0)}},
+ quit:m=>{if(m==='Quiz')quiz=null;else{clearInterval(timer);test=null}},
+ restart:m=>{pick=get(m).s;start(m,get(m).ch)},
+ flip:(v,el)=>{el.classList.toggle('turned');const faces=el.querySelectorAll('.face'),t=el.classList.contains('turned');faces[0].setAttribute('aria-hidden',t);faces[1].setAttribute('aria-hidden',!t);el.setAttribute('aria-label',(t?faces[1]:faces[0]).textContent+'. Flip card');
+  if(!S.reviewed.includes(v)){S.reviewed.push(v);save();$('#rev').textContent=+$('#rev').textContent+1}return false},
+ card:v=>{const n=deck.order.length;deck.i=(deck.i+ +v+n)%n},
+ shuffle:()=>{deck.order=shuffle(deck.order);deck.i=0;toast('Cards shuffled')},
+ known:v=>{S.known=S.known.includes(v)?S.known.filter(x=>x!==v):[...S.known,v];if(!S.reviewed.includes(v))S.reviewed.push(v);save()},
+ save:()=>{const on=[...document.querySelectorAll('[name=sub]:checked')].map(e=>e.value);
+  if(!on.length){toast('Keep at least one subject enabled.');return false}
+  for(const k of ['inst','student','grade'])S[k]=$('#s-'+k).value.trim()||seed()[k];
+  S.color=$('#s-color').value;S.on=on;
+  if(!on.includes(pick))pick=on[0];if(quiz&&!on.includes(quiz.s))quiz=null;if(test&&!on.includes(test.s))ACTIONS.quit('Test');
+  save();toast('Changes saved')},
+ nologo:()=>{S.logo='';save();chrome();toast('Logo removed');return false},
+ reset:(v,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Click again to reset';return false}clearInterval(timer);S=seed();quiz=test=deck=null;pick=S.on[0];save();toast('Demo data restored')}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&ACTIONS[el.dataset.a](el.dataset.v,el)!==false)render()});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='s-logo'||!e.target.files[0])return;
+ const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+ img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,128/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.logo=c.toDataURL();URL.revokeObjectURL(url);save();chrome();toast('Logo saved')};
+ img.onerror=()=>toast('That file is not a readable image.');img.src=url;
+});
+addEventListener('hashchange',navigate);navigate();
+
+ </script>
+</body>
+</html>
